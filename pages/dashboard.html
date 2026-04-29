@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Wudhi Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>Wudhi</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Inicio</a>
+                <a href="#" class="nav-link">Productos</a>
+                <a href="#" class="nav-link">Mis Órdenes</a>
+                <a href="#" class="nav-link">Perfil</a>
+            </nav>
+            <!-- Search Bar (visible for buyers) -->
+            <div class="search-container" id="search-container" style="display: none;">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Buscar productos, tiendas, categorías..." class="search-input">
+                    <button class="search-btn" id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="search-filters" id="search-filters" style="display: none;">
+                    <select id="category-filter" class="filter-select">
+                        <option value="">Todas las categorías</option>
+                        <option value="alimentos">Alimentos</option>
+                        <option value="servicios-academicos">Servicios Académicos</option>
+                        <option value="productos-varios">Productos Varios</option>
+                        <option value="venta-independiente">Venta Independiente</option>
+                    </select>
+                    <select id="price-filter" class="filter-select">
+                        <option value="">Todos los precios</option>
+                        <option value="0-50000">Hasta $50.000</option>
+                        <option value="50000-150000">$50.000 - $150.000</option>
+                        <option value="150000+">Más de $150.000</option>
+                    </select>
+                </div>
+            </div>
+            <div class="user-menu">
+                <div class="user-info">
+                    <span class="user-name" id="user-name">Cargando...</span>
+                    <span class="user-role" id="user-role">Cargando...</span>
+                </div>
+                <button class="logout-btn" id="logout-btn">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2 id="welcome-title">¡Bienvenido a Wudhi!</h2>
+            <p id="welcome-subtitle">Cargando tu información...</p>
+        </section>
+
+        <!-- Dynamic Content by Role -->
+        <div id="vendor-section" style="display: none;">
+            <!-- SECCIÓN VENDEDOR -->
+            <section class="vendor-store-info">
+                <h3><i class="fas fa-store"></i> Mi Tienda</h3>
+                <div class="store-card">
+                    <div class="store-header">
+                        <h2 id="store-name">Tu Tienda</h2>
+                        <p id="store-category">Categoría</p>
+                    </div>
+                    <p id="store-description">Descripción de tu tienda</p>
+                    <div class="store-stats">
+                        <div class="stat">
+                            <span class="stat-label">Productos</span>
+                            <span class="stat-value" id="product-count">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Órdenes</span>
+                            <span class="stat-value" id="order-count">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Rating</span>
+                            <span class="stat-value" id="rating-value">0 ⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mis Productos -->
+            <section class="vendor-products">
+                <div class="section-header">
+                    <h3><i class="fas fa-box"></i> Mis Productos</h3>
+                    <button class="btn btn-primary" id="add-more-products"><i class="fas fa-plus"></i> Agregar Producto</button>
+                </div>
+                <div id="vendor-products-list" class="products-grid">
+                    <!-- Los productos se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+        </div>
+
+        <div id="buyer-section" style="display: none;">
+            <!-- SECCIÓN COMPRADOR -->
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <div class="action-card">
+                    <div class="action-icon">🛍️</div>
+                    <h3>Explorar</h3>
+                    <p>Productos disponibles</p>
+                    <button class="action-btn primary">Ver Catálogo</button>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">🛒</div>
+                    <h3>Mi Carrito</h3>
+                    <p>Revisa tu carrito</p>
+                    <button class="action-btn secondary">Ver Carrito</button>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">📋</div>
+                    <h3>Mis Órdenes</h3>
+                    <p>Segumiento de compras</p>
+                    <button class="action-btn tertiary">Ver Órdenes</button>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">🏪</div>
+                    <h3>Vender también</h3>
+                    <p>Abre tu tienda</p>
+                    <button class="action-btn quaternary" id="become-vendor">Comenzar</button>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="recent-activity">
+                <h3>Actividad Reciente</h3>
+                <div id="activity-list" class="activity-list">
+                    <p>Sin actividad aún</p>
+                </div>
+            </section>
+
+            <!-- Account Settings -->
+            <section class="account-settings">
+                <h3><i class="fas fa-user-cog"></i> Configuración de Cuenta</h3>
+                <div class="settings-card">
+                    <div class="settings-section">
+                        <h4>Información Personal</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="buyer-name">Nombre Completo</label>
+                                <input type="text" id="buyer-name" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="buyer-email">Correo Electrónico</label>
+                                <input type="email" id="buyer-email" readonly>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="buyer-phone">Teléfono</label>
+                                <input type="tel" id="buyer-phone" placeholder="Ingresa tu teléfono">
+                            </div>
+                            <div class="form-group">
+                                <label for="buyer-university">Universidad</label>
+                                <input type="text" id="buyer-university" placeholder="Ej: Universidad Nacional">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="buyer-student-id">ID Estudiantil</label>
+                                <input type="text" id="buyer-student-id" placeholder="Ingresa tu ID">
+                            </div>
+                            <div class="form-group">
+                                <label for="buyer-address">Dirección</label>
+                                <input type="text" id="buyer-address" placeholder="Dirección de entrega">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="save-profile-btn">Guardar Cambios</button>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Preferencias de Compra</h4>
+                        <div class="preference-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="email-notifications" checked>
+                                <span class="checkmark"></span>
+                                Recibir notificaciones por email
+                            </label>
+                        </div>
+                        <div class="preference-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="sms-notifications">
+                                <span class="checkmark"></span>
+                                Recibir notificaciones por SMS
+                            </label>
+                        </div>
+                        <div class="preference-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" checked>
+                                <span class="checkmark"></span>
+                                Suscribirme al newsletter de Wudhi
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Seguridad</h4>
+                        <button class="btn btn-secondary" id="change-password-btn">Cambiar Contraseña</button>
+                        <button class="btn btn-danger" id="delete-account-btn">Eliminar Cuenta</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+                <div class="stat-label">Órdenes Realizadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$2.5M</div>
+                <div class="stat-label">Total Comprado</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">Calificación Promedio</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Productos en Venta</div>
+            </div>
+        </section>
+
+        <!-- Recommended Products -->
+        <section class="recommended-section">
+            <h3>Productos Recomendados</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x150/6366f1/ffffff?text=Laptop" alt="Laptop">
+                    </div>
+                    <div class="product-info">
+                        <h4>Laptop Gaming ASUS</h4>
+                        <p class="product-price">$2,500,000</p>
+                        <p class="product-seller">Tienda Tech</p>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (4.9)</div>
+                    </div>
+                    <button class="add-to-cart-btn">Agregar al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x150/ec4899/ffffff?text=Libro" alt="Libro">
+                    </div>
+                    <div class="product-info">
+                        <h4>Libro de Programación</h4>
+                        <p class="product-price">$45,000</p>
+                        <p class="product-seller">Librería Uni</p>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (4.7)</div>
+                    </div>
+                    <button class="add-to-cart-btn">Agregar al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/200x150/10b981/ffffff?text=Servicio" alt="Servicio">
+                    </div>
+                    <div class="product-info">
+                        <h4>Clases de Matemáticas</h4>
+                        <p class="product-price">$30,000/hora</p>
+                        <p class="product-seller">Tutorías Pro</p>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (5.0)</div>
+                    </div>
+                    <button class="add-to-cart-btn">Contactar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Wudhi - Marketplace Universitario</p>
+            <div class="footer-links">
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Ayuda</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <!-- WUDHI SYSTEM -->
+    <script src="../scripts/wudhi-flows.js"></script>
+    <script src="../scripts/wudhi-core.js"></script>
+    <script src="../scripts/wudhi-router.js"></script>
+    <script src="../scripts/dashboard.js"></script>
+</body>
+</html>
